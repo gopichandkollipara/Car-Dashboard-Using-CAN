@@ -1,6 +1,5 @@
-Name : Gopi Chand K
-25026_244
-Project Name : CAN-automotive dashboard
+Name : Gopi Chand
+Project Name : Car Dashboard Using CAN
 
 🚗 CAN-Based Car Dashboard System
 
