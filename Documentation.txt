@@ -1,0 +1,115 @@
+Name : Gopi Chand K
+25026_244
+Project Name : CAN-automotive dashboard
+
+🚗 CAN-Based Car Dashboard System
+
+📌 1. Introduction
+
+This project implements a Car Dashboard System using CAN (Controller Area Network) where multiple Electronic Control Units (ECUs) communicate over a shared bus to display real-time 
+vehicle parameters.
+The system simulates automotive functionality by transmitting and receiving data such as Speed, RPM, Gear position, and Indicator status between ECUs and displaying them on a 
+dashboard (CLCD).
+
+🎯 2. Objective
+
+To design a multi-node CAN communication system
+To simulate real-time vehicle parameters
+To display data on a dashboard using a central receiver ECU
+To understand CAN protocol basics and embedded system integration
+
+⚙️ 3. System Architecture
+
+The system consists of three ECUs:
+
+🔹 ECU1 – Sensor Node (RPM & Indicator)
+Reads RPM using ADC
+Reads indicator input using digital keypad
+
+Transmits:
+
+RPM data
+Indicator status
+
+🔹 ECU2 – Sensor Node (Speed & Gear)
+Reads speed using ADC
+Reads gear input using keypad
+
+Transmits:
+
+Speed data
+Gear position
+
+🔹 ECU3 – Dashboard Node
+Receives all CAN messages
+Identifies data using message IDs
+
+Displays:
+
+Speed
+Gear
+RPM
+Indicator status
+
+Uses CLCD for output
+
+
+🧮 4. Calculations
+
+🔹 RPM Calculation
+rpm = (read_adc(RPM_CHANNEL) * 6000) / 1023;
+Range: 0 – 6000 RPM
+
+
+🔹 Speed Calculation
+speed = (read_adc(SPEED_CHANNEL) * 100) / 1023;
+Range: 0 – 100
+
+🖥️ 5. Display Format (CLCD)
+SP  GR RPM  INDXX  X  XXXX  <-->
+
+SP → Speed
+GR → Gear
+RPM → Engine speed
+IND → Indicator status
+
+
+
+🔄 6. Working Principle
+
+ECU1 reads RPM & indicator → sends via CAN
+ECU2 reads speed & gear → sends via CAN
+ECU3 continuously listens to CAN bus
+
+Based on message ID:
+Extracts data
+Updates display
+Indicators are shown using LEDs and symbols
+
+🧰 7. Hardware Components
+
+Microcontroller: PIC18F4580
+CAN Transceiver (e.g., MCP2551)
+CLCD Display
+Potentiometer (for ADC input simulation)
+Push buttons (for gear & indicator)
+LEDs (indicator output)
+Power supply
+
+💻 8. Software Used
+
+MPLAB X IDE
+XC8 Compiler
+Embedded C
+
+✅ 9. Advantages
+
+Reduced wiring (only 2-wire CAN bus)
+Reliable communication
+Scalable (multiple ECUs can be added)
+Real-time data transfer
+
+🏁 10. Conclusion
+
+This project successfully demonstrates a basic automotive CAN communication system where multiple ECUs exchange data and a central dashboard displays real-time vehicle parameters. 
+It provides practical understanding of embedded systems, CAN protocol, and multi-node communication.
